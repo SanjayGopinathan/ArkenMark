@@ -1,0 +1,2530 @@
+/* =========================================================================
+   ARKENMARK — MAIN STYLESHEET
+   =========================================================================
+   Theme: dark luxury / metallic gold — built from the ARKENMARK logo poster
+   (black background, gold "A" arrow mark, chrome wordmark, precision/target
+   motifs). The whole site uses this dark theme — there is no light section.
+
+   HOW THIS FILE IS ORGANISED (scroll to the section you need):
+     1.  Fonts
+     2.  Design Tokens      <-- CHANGE COLORS / FONTS / SPACING HERE
+     3.  Reset & Base
+     4.  Layout helpers (container, section, grid)
+     5.  Navbar
+     6.  Buttons
+     7.  Hero
+     8.  Ticker (scrolling strip)
+     9.  Services cards
+     10. Process / steps
+     11. Stats
+     12. Testimonials
+     13. CTA band
+     14. Footer
+     15. Contact form (contact.html)
+     16. Services page extras (services.html)
+     17. Utilities & animations
+     18. Responsive (mobile)
+   ========================================================================= */
+
+/* -------------------------------------------------------------------------
+   1. FONTS
+   Oswald      = headlines (tall, condensed, matches the ARKENMARK wordmark)
+   Inter       = body text (very readable at small sizes, on dark backgrounds)
+   IBM Plex Mono = stat numbers, tags, labels (gives a "live dashboard" feel,
+                   echoes the +285% / +160% dashboard mockup in the brand poster)
+------------------------------------------------------------------------- */
+
+/* -------------------------------------------------------------------------
+   2. DESIGN TOKENS
+   This is the ONLY place you should need to touch to re-brand the whole
+   site. Colors are lifted directly from the ARKENMARK logo/poster.
+------------------------------------------------------------------------- */
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Syne:wght@400;500;600;700;800&display=swap');
+:root {
+  --color-black: #11100E;
+  --color-panel: #1C1A17;
+  --color-card: #25221D;
+
+  /* Richer, darker gold family — less pale/washed than before */
+  --color-gold: #B8933D;
+  --color-gold-bright: #D9B968;
+  --color-gold-deep: #8F6A2E;
+
+  --color-champagne: #F8F1E3;
+  --color-silver: #BEB8AA;
+
+  --color-line: rgba(184, 147, 61, 0.4);
+  --color-line-soft: rgba(184, 147, 61, 0.22);
+
+  --font-display: 'Syne', sans-serif;
+  --font-body: 'Manrope', sans-serif;
+  --font-mono: 'Space Mono', monospace;
+  --font-heading: 'Syne', sans-serif;
+
+
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 1.5rem;
+  --space-lg: 2.5rem;
+  --space-xl: 4rem;
+  --space-2xl: 6rem;
+  --space-3xl: 9rem;
+
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+
+  --max-width: 1200px;
+
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+/* -------------------------------------------------------------------------
+   3. RESET & BASE
+------------------------------------------------------------------------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--color-black);
+  color: var(--color-champagne);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-heading);
+  color: var(--color-champagne);
+}
+
+/* Visible keyboard focus for accessibility — do not remove */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* -------------------------------------------------------------------------
+   4. LAYOUT HELPERS
+------------------------------------------------------------------------- */
+.container {
+  max-width: var(--max-width);
+  margin-inline: auto;
+  padding-inline: var(--space-md);
+}
+
+.section {
+  padding-block: var(--space-2xl);
+  background: var(--color-panel);
+}
+
+/* Alternate sections use pure black for subtle rhythm down the page */
+.section-black {
+  background: var(--color-black);
+}
+
+.section-tight {
+  padding-block: var(--space-xl);
+}
+
+/* Small uppercase label above headings, styled like the poster's
+   "CONCEPT" label — thin gold text with a small arrow marker */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+  margin-bottom: var(--space-sm);
+}
+
+.eyebrow::before {
+  content: "\27A4"; /* small arrow — ties back to the logo's arrow mark */
+  font-size: 0.75em;
+}
+
+.section-head {
+  max-width: 640px;
+  margin-bottom: var(--space-xl);
+}
+
+.section-head h2 {
+  font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+  margin-bottom: var(--space-sm);
+  color: var(--color-champagne);
+}
+
+.section-head p {
+  color: var(--color-silver);
+  font-size: 1.05rem;
+  text-transform: none;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-lg);
+}
+
+.grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-lg);
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2xl);
+  align-items: center;
+}
+
+/* -------------------------------------------------------------------------
+   5. NAVBAR
+------------------------------------------------------------------------- */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(26, 24, 21, 0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--color-line);
+}
+
+.navbar .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: var(--space-sm);
+}
+
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.4rem;
+  letter-spacing: 0.08em;
+  color: var(--color-gold); /* gold wordmark anchors the navbar */
+}
+
+.nav-logo img {
+  height: 44px;
+  width: 44px;
+  object-fit: contain;
+  border-radius: 6px;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: var(--space-lg);
+  list-style: none;
+}
+
+
+
+/* Plain nav links (not the CTA button) get a gold underline that grows in on hover */
+.nav-links li:not(:last-child) a {
+  position: relative;
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-silver);
+  padding-bottom: 4px;
+  transition: color 0.2s var(--ease);
+}
+
+.nav-links li:not(:last-child) a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 2px;
+  background: var(--color-gold);
+  transition: width 0.25s var(--ease);
+}
+
+.nav-links li:not(:last-child) a:hover,
+.nav-links li:not(:last-child) a.active {
+  color: var(--color-gold);
+}
+
+.nav-links li:not(:last-child) a:hover::after,
+.nav-links li:not(:last-child) a.active::after {
+  width: 100%;
+}
+
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 4px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.4rem;
+}
+
+.nav-toggle span {
+  width: 22px;
+  height: 2px;
+  background: var(--color-gold);
+  border-radius: 2px;
+}
+
+/* -------------------------------------------------------------------------
+   6. BUTTONS
+------------------------------------------------------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  font-family: var(--font-body);
+  font-weight: 700;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 0.9em 1.7em;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: transform 0.2s var(--ease), background 0.2s var(--ease), box-shadow 0.2s var(--ease), border-color 0.2s var(--ease);
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+
+.btn-primary {
+  background: linear-gradient(
+    135deg,
+    #F1D49A 0%,
+    #D4AF6A 45%,
+    #A98242 100%
+  );
+
+  color: #11100E;
+  border: 1px solid #D4AF6A;
+
+  box-shadow:
+    0 8px 25px rgba(212, 175, 106, 0.18);
+
+  transition:
+    transform 0.25s var(--ease),
+    box-shadow 0.25s var(--ease),
+    filter 0.25s var(--ease);
+}
+
+.btn-primary:hover {
+  transform: translateY(-3px);
+
+  filter: brightness(1.08);
+
+  box-shadow:
+    0 12px 35px rgba(212, 175, 106, 0.32);
+}
+
+
+
+
+.btn-outline {
+  background: rgba(212, 175, 106, 0.03);
+
+  border: 1px solid rgba(212, 175, 106, 0.55);
+
+  color: #D4AF6A;
+
+  transition:
+    background 0.25s var(--ease),
+    color 0.25s var(--ease),
+    border-color 0.25s var(--ease),
+    transform 0.25s var(--ease),
+    box-shadow 0.25s var(--ease);
+}
+
+.btn-outline:hover {
+  background: linear-gradient(
+    135deg,
+    rgba(241, 212, 154, 0.16),
+    rgba(168, 130, 66, 0.08)
+  );
+
+  border-color: #F1D49A;
+
+  color: #F1D49A;
+
+  transform: translateY(-3px);
+
+  box-shadow:
+    0 10px 30px rgba(212, 175, 106, 0.14);
+}
+
+.btn-light {
+  background: #11100E;
+  color: #D4AF6A;
+  border: 1px solid #11100E;
+}
+
+.btn-light:hover {
+  background: #000;
+  color: #F1D49A;
+  border-color: #D4AF6A;
+}
+
+.btn-block {
+  width: 100%;
+}
+
+/* -------------------------------------------------------------------------
+   7. HERO
+   Pure black, centered logo mark, large condensed headline, and a slowly
+   rotating "targeting reticle" echoing the compass/crosshair in the poster.
+------------------------------------------------------------------------- */
+.hero {
+  position: relative;
+  overflow: hidden;
+
+  min-height: 680px;
+
+  display: flex;
+  align-items: center;
+
+  background:
+    radial-gradient(
+      circle at 15% 50%,
+      rgba(212, 175, 106, 0.08),
+      transparent 32%
+    ),
+    radial-gradient(
+      circle at 85% 45%,
+      rgba(212, 175, 106, 0.05),
+      transparent 30%
+    ),
+    var(--color-black);
+
+  color: var(--color-champagne);
+
+  
+}
+
+
+.hero .container {
+  position: relative;
+  z-index: 2;
+
+  display: grid;
+
+  grid-template-columns: 0.9fr 1.1fr;
+
+  align-items: center;
+
+  gap: 5rem;
+
+  text-align: left;
+}
+
+
+/* =========================
+   LEFT BRAND
+========================= */
+
+.hero-brand {
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: flex-start;
+
+  justify-content: center;
+}
+
+
+.hero-logo {
+  width: 500px;
+  height: 500px;
+
+  object-fit: contain;
+
+  margin-bottom: 1.8rem;
+
+  filter:
+    drop-shadow(0 0 25px rgba(212, 175, 106, 0.16));
+
+  animation: logo-float 5s ease-in-out infinite;
+}
+
+
+.hero-tagline {
+  max-width: 500px;
+
+  font-family: var(--font-mono);
+
+  font-size: 0.85rem;
+
+  line-height: 1.7;
+
+  letter-spacing: 0.12em;
+
+  text-transform: uppercase;
+
+  color: #D4AF6A;
+
+  margin: 0;
+}
+
+
+/* =========================
+   RIGHT CONTENT
+========================= */
+
+.hero-content {
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: flex-start;
+}
+
+
+.hero-content .eyebrow {
+  margin-bottom: 1.2rem;
+}
+
+
+.hero h1 {
+  max-width: 720px;
+
+  font-size: clamp(
+    3rem,
+    6vw,
+    5.3rem
+  );
+
+  line-height: 0.98;
+
+  margin-bottom: 1.5rem;
+}
+
+
+.hero h1 .highlight {
+  display: block;
+
+  background: linear-gradient(
+    135deg,
+    #F1D49A 0%,
+    #D4AF6A 45%,
+    #A98242 100%
+  );
+
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  background-clip: text;
+}
+
+
+.hero p.lead {
+  max-width: 620px;
+
+  font-size: 1.05rem;
+
+  line-height: 1.8;
+
+  color: var(--color-silver);
+
+  text-transform: none;
+
+  margin-bottom: 2rem;
+}
+
+
+.hero-actions {
+  display: flex;
+
+  gap: 1rem;
+
+  flex-wrap: wrap;
+
+  justify-content: flex-start;
+}
+.hero-bg-mark {
+  position: absolute;
+
+  top: 50%;
+  left: 50%;
+
+  width: 720px;
+  max-width: 70vw;
+
+  transform: translate(-50%, -50%);
+
+  opacity: 0.035;
+
+  filter:
+    grayscale(1)
+    contrast(1.15);
+
+  z-index: 0;
+
+  animation: mark-breathe 8s ease-in-out infinite;
+
+  pointer-events: none;
+}.hero-reticle {
+  position: absolute;
+
+  top: 50%;
+  right: -80px;
+
+  width: 520px;
+  height: 520px;
+
+  transform: translateY(-50%);
+
+  border: 1px solid rgba(212, 175, 106, 0.16);
+
+  border-radius: 50%;
+
+  z-index: 0;
+
+  animation: reticle-spin 50s linear infinite;
+
+  opacity: 0.7;
+}
+
+.hero-reticle::before,
+.hero-reticle::after {
+  content: "";
+
+  position: absolute;
+
+  border: 1px solid rgba(212, 175, 106, 0.14);
+
+  border-radius: 50%;
+}
+
+.hero-reticle::before {
+  inset: 70px;
+}
+
+.hero-reticle::after {
+  inset: 150px;
+
+  border-color: rgba(212, 175, 106, 0.22);
+}/* =========================================================================
+   VISUAL MARKETING CAROUSEL
+========================================================================= */
+
+.visual-carousel-section {
+  position: relative;
+
+  overflow: hidden;
+
+  padding-block: 3rem;
+
+  background:
+    linear-gradient(
+      180deg,
+      #11100E 0%,
+      #171512 100%
+    );
+
+  border-top: 1px solid rgba(212, 175, 106, 0.12);
+
+  border-bottom: 1px solid rgba(212, 175, 106, 0.12);
+}
+
+
+.visual-carousel {
+  width: 100%;
+
+  overflow:visible;
+}
+
+
+.visual-track {
+  display: flex;
+
+  width: max-content;
+
+  gap: 1.5rem;
+
+  animation:
+    visual-carousel-scroll
+    32s
+    linear
+    infinite;
+}
+
+
+.visual-slide {
+  flex: 0 0 280px;
+  width: 280px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.visual-card {
+  position: relative;
+
+  width: 100%;
+  height: 180px;
+
+  overflow: hidden;
+
+  border-radius: 18px;
+
+  border: 1px solid rgba(212, 175, 106, 0.22);
+
+  background:
+    linear-gradient(
+      145deg,
+      #29251F,
+      #171512
+    );
+
+  box-shadow:
+    0 15px 40px rgba(0, 0, 0, 0.35);
+
+  transition:
+    transform 0.4s var(--ease),
+    border-color 0.4s var(--ease);
+}
+
+/* Name label under each visual card — EDIT the text in the HTML
+   (.visual-caption) to rename any of the five visuals. */
+.visual-caption {
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-gold);
+}
+
+
+.visual-card:hover {
+  transform: translateY(-6px);
+
+  border-color:
+    rgba(212, 175, 106, 0.55);
+}
+
+
+/* =========================================================================
+   VISUAL 1 — TARGET
+========================================================================= */
+
+.visual-card-1 {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+}
+
+
+.visual-circle {
+  position: absolute;
+
+  border-radius: 50%;
+
+  border: 1px solid rgba(212, 175, 106, 0.55);
+}
+
+
+.circle-large {
+  width: 145px;
+  height: 145px;
+}
+
+
+.circle-medium {
+  width: 95px;
+  height: 95px;
+}
+
+
+.circle-small {
+  width: 38px;
+  height: 38px;
+
+  background:
+    radial-gradient(
+      circle,
+      #F1D49A,
+      #A98242
+    );
+
+  box-shadow:
+    0 0 35px rgba(212, 175, 106, 0.45);
+}
+
+
+.target-cross {
+  position: absolute;
+
+  width: 190px;
+  height: 190px;
+}
+
+
+.target-cross::before,
+.target-cross::after {
+  content: "";
+
+  position: absolute;
+
+  background: rgba(212, 175, 106, 0.35);
+}
+
+
+.target-cross::before {
+  width: 100%;
+  height: 1px;
+
+  top: 50%;
+}
+
+
+.target-cross::after {
+  height: 100%;
+  width: 1px;
+padding-top: 1rem;
+  left: 50%;
+}
+
+
+.visual-arrow {
+  position: absolute;
+
+  width: 90px;
+  height: 2px;
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      #F1D49A
+    );
+
+  transform:
+    rotate(-35deg)
+    translate(50px, -20px);
+}
+
+
+/* =========================================================================
+   VISUAL 2 — MOBILE / SOCIAL
+========================================================================= */
+
+.visual-card-2 {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+}
+
+
+.phone-shape {
+  width: 90px;
+  height: 145px;
+
+  padding: 6px;
+
+  border: 2px solid #D4AF6A;
+
+  border-radius: 15px;
+
+  transform: rotate(-8deg);
+
+  box-shadow:
+    0 0 30px rgba(212, 175, 106, 0.15);
+}
+
+
+.phone-screen {
+  width: 100%;
+  height: 100%;
+
+  border-radius: 10px;
+
+  background: #11100E;
+
+  padding: 12px;
+}
+
+
+.screen-header {
+  width: 25px;
+  height: 4px;
+
+  border-radius: 5px;
+
+  background: #D4AF6A;
+
+  margin-bottom: 14px;
+}
+
+
+.screen-line {
+  height: 4px;
+
+  border-radius: 5px;
+
+  background: rgba(212, 175, 106, 0.3);
+
+  margin-bottom: 7px;
+}
+
+
+.line-one {
+  width: 70%;
+}
+
+
+.line-two {
+  width: 90%;
+}
+
+
+.line-three {
+  width: 55%;
+}
+
+
+.screen-chart {
+  display: flex;
+
+  align-items: flex-end;
+
+  gap: 4px;
+
+  height: 55px;
+
+  margin-top: 14px;
+}
+
+
+.screen-chart span {
+  width: 7px;
+
+  background:
+    linear-gradient(
+      180deg,
+      #F1D49A,
+      #A98242
+    );
+
+  border-radius: 3px 3px 0 0;
+}
+
+
+.screen-chart span:nth-child(1) {
+  height: 30%;
+}
+
+
+.screen-chart span:nth-child(2) {
+  height: 50%;
+}
+
+
+.screen-chart span:nth-child(3) {
+  height: 40%;
+}
+
+
+.screen-chart span:nth-child(4) {
+  height: 75%;
+}
+
+
+.screen-chart span:nth-child(5) {
+  height: 100%;
+}
+
+
+.floating-dot {
+  position: absolute;
+
+  width: 8px;
+  height: 8px;
+
+  border-radius: 50%;
+
+  background: #D4AF6A;
+
+  box-shadow:
+    0 0 15px rgba(212, 175, 106, 0.5);
+}
+
+
+.dot-one {
+  top: 25px;
+  left: 50px;
+}
+
+
+.dot-two {
+  right: 50px;
+  bottom: 35px;
+}
+
+
+.dot-three {
+  right: 35px;
+  top: 45px;
+}
+
+
+/* =========================================================================
+   VISUAL 3 — GROWTH
+========================================================================= */
+
+.visual-card-3 {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+}
+
+
+.growth-chart {
+  display: flex;
+
+  align-items: flex-end;
+
+  gap: 12px;
+
+  height: 105px;
+
+  width: 160px;
+
+  border-bottom: 1px solid rgba(212, 175, 106, 0.4);
+}
+
+
+.chart-bar {
+  width: 20px;
+
+  background:
+    linear-gradient(
+      180deg,
+      #F1D49A,
+      #A98242
+    );
+
+  border-radius: 4px 4px 0 0;
+
+  box-shadow:
+    0 0 18px rgba(212, 175, 106, 0.15);
+}
+
+
+.bar-one {
+  height: 30%;
+}
+
+
+.bar-two {
+  height: 45%;
+}
+
+
+.bar-three {
+  height: 60%;
+}
+
+
+.bar-four {
+  height: 78%;
+}
+
+
+.bar-five {
+  height: 100%;
+}
+
+
+.growth-line {
+  position: absolute;
+
+  width: 180px;
+  height: 90px;
+
+  border-top: 2px solid #F1D49A;
+
+  transform:
+    rotate(-25deg)
+    translate(15px, -15px);
+
+  opacity: 0.7;
+}
+
+
+/* =========================================================================
+   VISUAL 4 — SOCIAL CONTENT
+========================================================================= */
+
+.visual-card-4 {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+}
+
+
+.social-post {
+  width: 125px;
+  height: 145px;
+
+  padding: 10px;
+
+  background: #11100E;
+
+  border: 1px solid rgba(212, 175, 106, 0.4);
+
+  border-radius: 12px;
+
+  transform: rotate(6deg);
+}
+
+
+.social-image {
+  position: relative;
+
+  height: 80px;
+
+  border-radius: 8px;
+
+  background:
+    radial-gradient(
+      circle at center,
+      #D4AF6A 0,
+      #A98242 15%,
+      #25221D 45%,
+      #11100E 75%
+    );
+
+  overflow: hidden;
+}
+
+
+.social-ring {
+  position: absolute;
+
+  width: 60px;
+  height: 60px;
+
+  left: 50%;
+  top: 50%;
+
+  transform: translate(-50%, -50%);
+
+  border: 1px solid #F1D49A;
+
+  border-radius: 50%;
+}
+
+
+.social-ring.small {
+  width: 28px;
+  height: 28px;
+}
+
+
+.social-lines {
+  margin-top: 10px;
+}
+
+
+.social-lines span {
+  display: block;
+
+  height: 4px;
+
+  border-radius: 4px;
+
+  background: rgba(212, 175, 106, 0.35);
+
+  margin-bottom: 6px;
+}
+
+
+.social-lines span:nth-child(1) {
+  width: 80%;
+}
+
+
+.social-lines span:nth-child(2) {
+  width: 60%;
+}
+
+
+.social-lines span:nth-child(3) {
+  width: 40%;
+}
+
+
+.social-heart {
+  position: absolute;
+
+  width: 18px;
+  height: 18px;
+
+  right: 48px;
+  bottom: 28px;
+
+  border: 2px solid #D4AF6A;
+
+  transform: rotate(45deg);
+
+  border-radius: 4px;
+}
+
+
+/* =========================================================================
+   VISUAL 5 — BRAND IDENTITY
+========================================================================= */
+
+.visual-card-5 {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+}
+
+
+.brand-mark {
+  position: relative;
+
+  z-index: 3;
+
+  width: 65px;
+  height: 65px;
+}
+
+
+.brand-mark span {
+  position: absolute;
+
+  display: block;
+
+  background:
+    linear-gradient(
+      135deg,
+      #F1D49A,
+      #A98242
+    );
+}
+
+
+.brand-mark span:first-child {
+  width: 16px;
+  height: 75px;
+
+  left: 23px;
+
+  transform:
+    rotate(35deg);
+}
+
+
+.brand-mark span:last-child {
+  width: 16px;
+  height: 75px;
+
+  left: 43px;
+
+  transform:
+    rotate(-35deg);
+}
+
+
+.brand-orbit {
+  position: absolute;
+
+  border: 1px solid rgba(212, 175, 106, 0.3);
+
+  border-radius: 50%;
+}
+
+
+.orbit-one {
+  width: 120px;
+  height: 55px;
+
+  transform: rotate(25deg);
+}
+
+
+.orbit-two {
+  width: 150px;
+  height: 80px;
+
+  transform: rotate(-35deg);
+}
+
+
+.orbit-three {
+  width: 190px;
+  height: 110px;
+
+  transform: rotate(65deg);
+}
+
+.visual-card img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+@keyframes visual-carousel-scroll {
+
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(
+      calc(-50% - 0.75rem)
+    );
+  }
+
+
+}
+/* -------------------------------------------------------------------------
+   8. TICKER — signature element
+   A scrolling strip of the five core services, gold background, black
+   text — a direct callback to the poster's icon row.
+   To edit the words, change BOTH span lists inside .ticker-track — keep
+   them identical so the loop stays seamless.
+------------------------------------------------------------------------- */
+.ticker {
+  background: var(--color-gold);
+  color: var(--color-black);
+  overflow: hidden;
+  white-space: nowrap;
+  border-block: 1px solid rgba(0,0,0,0.1);
+}
+
+.ticker-track {
+  display: inline-flex;
+  align-items: center;
+  animation: ticker-scroll 26s linear infinite;
+}
+
+.ticker-track span {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding-inline: var(--space-lg);
+}
+
+.ticker-track span::after {
+  content: "\2726"; /* four-pointed star — echoes the sparkle in the logo */
+  margin-left: var(--space-lg);
+  opacity: 0.6;
+}
+
+@keyframes ticker-scroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* -------------------------------------------------------------------------
+   9. SERVICE CARDS
+------------------------------------------------------------------------- */
+.service-card {
+  background: var(--color-card);
+  border: 1px solid var(--color-line-soft);
+  border-radius: var(--radius-md);
+  padding: var(--space-lg);
+  transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease), border-color 0.25s var(--ease);
+}
+
+.service-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--color-gold);
+  box-shadow: 0 20px 45px rgba(184, 147, 61, 0.22);
+}
+
+.service-card:hover .service-icon {
+  background: var(--color-gold);
+  color: var(--color-black);
+  transform: scale(1.08);
+}
+
+.service-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-sm);
+  background: rgba(184, 147, 61, 0.14);
+  color: var(--color-gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  margin-bottom: var(--space-md);
+  transition: background 0.25s var(--ease), color 0.25s var(--ease), transform 0.25s var(--ease);
+}
+
+.service-card h3 {
+  font-size: 1.15rem;
+  margin-bottom: 0.5rem;
+  color: var(--color-champagne);
+}
+
+.service-card p {
+  color: var(--color-silver);
+  font-size: 0.95rem;
+  margin-bottom: var(--space-sm);
+  text-transform: none;
+}
+
+.service-card .service-tag {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--color-gold);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* -------------------------------------------------------------------------
+   10. PROCESS / STEPS — animated vertical timeline
+   A real sequence, so numbering is meaningful here. A gold connecting line
+   runs behind the numbered badges; each step fades/slides in on scroll
+   (via the .reveal class + IntersectionObserver in js/script.js) with a
+   staggered delay so they appear one after another, not all at once.
+   EDIT: add/remove a step by copying one whole .process-step block in the
+   HTML — the connecting line and stagger delays adjust automatically.
+------------------------------------------------------------------------- */
+.process-list {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+/* The vertical gold line connecting every step's badge */
+.process-list::before {
+  content: "";
+  position: absolute;
+  top: 36px;
+  bottom: 36px;
+  left: 35px; /* centered under the 72px badge column below */
+  width: 2px;
+  background: linear-gradient(
+    180deg,
+    transparent,
+    var(--color-line) 10%,
+    var(--color-line) 90%,
+    transparent
+  );
+}
+
+.process-step {
+  position: relative;
+  display: grid;
+  grid-template-columns: 72px 1fr;
+  align-items: flex-start;
+  gap: var(--space-lg);
+  padding: var(--space-md);
+  border-radius: var(--radius-md);
+  transition: background 0.3s var(--ease), transform 0.3s var(--ease);
+}
+
+.process-step:hover {
+  background: rgba(184, 147, 61, 0.06);
+  transform: translateX(6px);
+}
+
+/* Stagger the fade-in of each step so they cascade in one after another
+   as the section scrolls into view (works together with .reveal). */
+.process-step:nth-child(1) { transition-delay: 0s; }
+.process-step:nth-child(2) { transition-delay: 0.12s; }
+.process-step:nth-child(3) { transition-delay: 0.24s; }
+.process-step:nth-child(4) { transition-delay: 0.36s; }
+.process-step:nth-child(5) { transition-delay: 0.48s; }
+
+/* Circular glowing badge, sits on top of the connecting line */
+.process-step .step-number {
+  position: relative;
+  z-index: 1;
+  width: 72px;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-family: var(--font-mono);
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--color-black);
+  background: linear-gradient(135deg, var(--color-gold-bright), var(--color-gold-deep));
+  box-shadow: 0 0 0 4px var(--color-black), 0 6px 20px rgba(184, 147, 61, 0.35);
+  transition: box-shadow 0.3s var(--ease), transform 0.3s var(--ease);
+}
+
+.process-step:hover .step-number {
+  box-shadow: 0 0 0 4px var(--color-black), 0 8px 30px rgba(184, 147, 61, 0.55);
+  transform: scale(1.06);
+}
+
+.process-step h3 {
+  font-size: 1.2rem;
+  margin-bottom: 0.4rem;
+  margin-top: 0.6rem;
+  color: var(--color-champagne);
+}
+
+.process-step p {
+  color: var(--color-silver);
+  max-width: 560px;
+  text-transform: none;
+}
+
+/* -------------------------------------------------------------------------
+   11. STATS — styled like the poster's dashboard mockup
+------------------------------------------------------------------------- */
+.stats-bar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-lg);
+  text-align: center;
+}
+
+.stat-item {
+  background: var(--color-card);
+  border: 1px solid var(--color-line-soft);
+  border-radius: var(--radius-md);
+  padding: var(--space-lg) var(--space-sm);
+  transition: transform 0.25s var(--ease), border-color 0.25s var(--ease), box-shadow 0.25s var(--ease);
+}
+
+.stat-item:hover {
+  transform: translateY(-4px);
+  border-color: var(--color-gold);
+  box-shadow: 0 16px 36px rgba(184, 147, 61, 0.18);
+}
+
+.stat-item .stat-number {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: clamp(1.8rem, 4vw, 2.4rem);
+  color: var(--color-gold);
+}
+
+.stat-item .stat-label {
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-silver);
+  margin-top: 0.4rem;
+}
+
+/* -------------------------------------------------------------------------
+   12. TESTIMONIALS
+------------------------------------------------------------------------- */
+.testimonial-card {
+  background: var(--color-card);
+  border: 1px solid var(--color-line-soft);
+  border-radius: var(--radius-md);
+  padding: var(--space-lg);
+  transition: border-color 0.25s var(--ease), box-shadow 0.25s var(--ease);
+}
+
+.testimonial-card:hover {
+  border-color: var(--color-gold);
+  box-shadow: 0 16px 36px rgba(184, 147, 61, 0.16);
+}
+
+.testimonial-card p.quote {
+  font-size: 1.02rem;
+  margin-bottom: var(--space-md);
+  color: var(--color-champagne);
+  text-transform: none;
+}
+
+.testimonial-author {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.author-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--color-gold-bright), var(--color-gold-deep));
+  color: var(--color-black);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 600;
+}
+
+.author-name {
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: var(--color-champagne);
+}
+
+.author-role {
+  font-size: 0.82rem;
+  color: var(--color-silver);
+}
+
+/* -------------------------------------------------------------------------
+   12b. CAROUSEL
+   A simple one-slide-at-a-time carousel used for testimonials (and reusable
+   anywhere else — copy the whole .carousel block). Slides sit side by side
+   in .carousel-track, which JS slides left/right using translateX().
+   See js/script.js -> "3b. CAROUSEL" for the logic (prev/next, dots, autoplay).
+------------------------------------------------------------------------- */
+.carousel {
+  position: relative;
+  overflow: hidden;
+}
+
+.carousel-track {
+  display: flex;
+  transition: transform 0.5s var(--ease);
+}
+
+/* Each slide takes the full width of the carousel, one at a time.
+   To show multiple cards per slide, change this to e.g. 33.333% and
+   group cards inside each .carousel-slide in the HTML. */
+.carousel-slide {
+  flex: 0 0 100%;
+  max-width: 100%;
+  padding-inline: var(--space-xs);
+}
+
+.carousel-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-md);
+  margin-top: var(--space-lg);
+}
+
+.carousel-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--color-line);
+  background: transparent;
+  color: var(--color-gold);
+  font-size: 1.1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s var(--ease), transform 0.2s var(--ease);
+}
+
+.carousel-btn:hover {
+  background: rgba(212, 175, 106, 0.12);
+  transform: translateY(-2px);
+}
+
+.carousel-dots {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.carousel-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: none;
+  background: var(--color-line-soft);
+  cursor: pointer;
+  padding: 0;
+  transition: background 0.2s var(--ease), transform 0.2s var(--ease);
+}
+
+.carousel-dot.active {
+  background: var(--color-gold);
+  transform: scale(1.3);
+}
+
+/* -------------------------------------------------------------------------
+   13. CTA BAND — gold, to feel like a physical embossed card
+------------------------------------------------------------------------- */
+.cta-band {
+  background: linear-gradient(135deg, var(--color-gold-bright), var(--color-gold-deep));
+  color: var(--color-black);
+  border-radius: var(--radius-lg);
+  padding: var(--space-2xl);
+  text-align: center;
+  margin-inline: var(--space-md);
+}
+
+.cta-band h2 {
+  font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+  margin-bottom: var(--space-sm);
+  color: var(--color-black);
+}
+
+.cta-band p {
+  color: #3A2E19;
+  max-width: 500px;
+  margin-inline: auto;
+  margin-bottom: var(--space-lg);
+  text-transform: none;
+}
+
+/* -------------------------------------------------------------------------
+   14. FOOTER
+------------------------------------------------------------------------- */
+.footer {
+  background: var(--color-black);
+  color: var(--color-silver);
+  padding-block: var(--space-2xl) var(--space-lg);
+  border-top: 1px solid var(--color-line-soft);
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1fr;
+  gap: var(--space-lg);
+  padding-bottom: var(--space-xl);
+  border-bottom: 1px solid var(--color-line-soft);
+  margin-bottom: var(--space-md);
+}
+
+.footer-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.15rem;
+  letter-spacing: 0.06em;
+  color: var(--color-champagne);
+  margin-bottom: var(--space-sm);
+}
+
+.footer-logo img {
+  height: 26px;
+  width: auto;
+}
+
+.footer-col h4 {
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-gold);
+  margin-bottom: var(--space-sm);
+}
+
+.footer-col ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.footer-col a {
+  font-size: 0.88rem;
+  transition: color 0.2s var(--ease);
+}
+
+.footer-col a:hover {
+  color: var(--color-gold);
+}
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.8rem;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+/* -------------------------------------------------------------------------
+   15. CONTACT FORM (contact.html)
+------------------------------------------------------------------------- */
+.contact-wrap {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: var(--space-2xl);
+  align-items: start;
+}
+
+.contact-info h2 {
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
+  margin-bottom: var(--space-sm);
+  color: var(--color-champagne);
+}
+
+.contact-info p {
+  color: var(--color-silver);
+  margin-bottom: var(--space-lg);
+  text-transform: none;
+}
+
+.contact-detail {
+  display: flex;
+  gap: var(--space-sm);
+  align-items: flex-start;
+  margin-bottom: var(--space-md);
+}
+
+.contact-detail .icon {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: var(--radius-sm);
+  background: rgba(212, 175, 106, 0.12);
+  color: var(--color-gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.contact-detail .detail-label {
+  font-size: 0.82rem;
+  color: var(--color-silver);
+}
+
+.contact-detail .detail-value {
+  font-weight: 600;
+  color: var(--color-champagne);
+}
+
+.contact-form {
+  background: var(--color-card);
+  border: 1px solid var(--color-line-soft);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-md);
+}
+
+.form-group {
+  margin-bottom: var(--space-md);
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+  color: var(--color-champagne);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.form-group .hint {
+  font-weight: 400;
+  color: var(--color-silver);
+  font-size: 0.78rem;
+  text-transform: none;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  padding: 0.8em 1em;
+  border: 1px solid var(--color-line-soft);
+  border-radius: var(--radius-sm);
+  background: var(--color-black);
+  color: var(--color-champagne);
+  transition: border-color 0.2s var(--ease);
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: #5C5A52;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: var(--color-gold);
+  outline: none;
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+.checkbox-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+}
+
+.checkbox-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.88rem;
+  background: var(--color-black);
+  border: 1px solid var(--color-line-soft);
+  border-radius: var(--radius-sm);
+  padding: 0.6em 0.8em;
+  cursor: pointer;
+  transition: border-color 0.2s var(--ease);
+}
+
+.checkbox-item:has(input:checked) {
+  border-color: var(--color-gold);
+  background: rgba(212, 175, 106, 0.08);
+}
+
+.checkbox-item input {
+  width: auto;
+  accent-color: var(--color-gold);
+}
+
+.form-status {
+  margin-top: var(--space-sm);
+  font-size: 0.88rem;
+  padding: 0.8em 1em;
+  border-radius: var(--radius-sm);
+  display: none;
+}
+
+.form-status.success {
+  display: block;
+  background: rgba(212, 175, 106, 0.12);
+  color: var(--color-gold-bright);
+}
+
+.form-status.error {
+  display: block;
+  background: rgba(248, 113, 113, 0.12);
+  color: #F87171;
+}
+
+/* -------------------------------------------------------------------------
+   16. SERVICES PAGE EXTRAS (services.html)
+------------------------------------------------------------------------- */
+/* =========================================================
+   SERVICES HERO
+========================================================= */
+
+.services-hero {
+  min-height: 620px;
+  padding-block: 5rem;
+}
+
+.services-hero .container {
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 4rem;
+}
+
+/* LEFT CONTENT */
+
+.services-hero .hero-content {
+  max-width: 680px;
+}
+
+.services-hero .eyebrow {
+  margin-bottom: 1.5rem;
+}
+
+.services-hero h1 {
+  font-family: var(--font-heading);
+  font-size: clamp(3.4rem, 6vw, 5.8rem);
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+  font-weight: 700;
+  max-width: 700px;
+  margin-bottom: 1.6rem;
+}
+
+.services-hero h1 .highlight {
+  display: block;
+
+  background: linear-gradient(
+    135deg,
+    #F1D49A 0%,
+    #D4AF6A 45%,
+    #A98242 100%
+  );
+
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.services-hero .lead {
+  max-width: 570px;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.8;
+  color: var(--color-silver);
+  margin-bottom: 2rem;
+}
+
+.services-hero .hero-actions {
+  display: flex;
+  gap: 0.8rem;
+}
+
+
+/* =========================================================
+   RIGHT VISUAL
+========================================================= */
+
+.services-hero-visual {
+  position: relative;
+  min-height: 460px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+/* ORBITS */
+
+.hero-orbit {
+  position: absolute;
+  border: 1px solid rgba(212, 175, 106, 0.18);
+  border-radius: 50%;
+}
+
+.orbit-outer {
+  width: 430px;
+  height: 430px;
+}
+
+.orbit-middle {
+  width: 300px;
+  height: 300px;
+}
+
+.orbit-inner {
+  width: 170px;
+  height: 170px;
+
+  border-color: rgba(212, 175, 106, 0.28);
+}
+
+
+/* CENTER LOGO */
+
+.hero-center-mark {
+  position: relative;
+  z-index: 3;
+
+  width: 115px;
+  height: 115px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(212, 175, 106, 0.16),
+      rgba(17, 16, 14, 0.9) 65%
+    );
+
+  border: 1px solid rgba(212, 175, 106, 0.35);
+
+  box-shadow:
+    0 0 50px rgba(212, 175, 106, 0.12);
+}
+
+.hero-center-mark img {
+  width: 62px;
+  height: 62px;
+  object-fit: contain;
+
+  filter:
+    drop-shadow(0 0 15px rgba(212, 175, 106, 0.35));
+}
+
+
+/* FLOATING DOTS */
+
+.hero-dot {
+  position: absolute;
+
+  width: 7px;
+  height: 7px;
+
+  border-radius: 50%;
+
+  background: #D4AF6A;
+
+  box-shadow:
+    0 0 18px rgba(212, 175, 106, 0.65);
+}
+
+.dot-a {
+  top: 18%;
+  right: 20%;
+}
+
+.dot-b {
+  bottom: 20%;
+  left: 18%;
+}
+
+.dot-c {
+  top: 45%;
+  right: 5%;
+}
+
+
+/* =========================================================
+   SUBTLE ANIMATION
+========================================================= */
+
+.services-hero-visual {
+  animation: servicesVisualFloat 7s ease-in-out infinite;
+}
+
+@keyframes servicesVisualFloat {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-8px);
+  }
+
+}.service-detail {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2xl);
+  align-items: center;
+  padding-block: var(--space-xl);
+  border-top: 1px solid var(--color-line-soft);
+}
+
+.service-detail:first-of-type {
+  border-top: none;
+}
+
+.service-detail.reverse {
+  direction: rtl;
+}
+
+.service-detail.reverse > * {
+  direction: ltr;
+}
+
+.service-detail .detail-number {
+  font-family: var(--font-mono);
+  color: var(--color-gold);
+  font-size: 0.82rem;
+  margin-bottom: var(--space-sm);
+}
+
+/* Small gold icon above each service title */
+.service-detail-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-sm);
+  background: rgba(184, 147, 61, 0.14);
+  color: var(--color-gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  margin-bottom: var(--space-sm);
+}
+
+/* Large centered icon inside each service-visual box, replacing the
+   old placeholder text. EDIT: swap the emoji/entity in the HTML, or
+   replace .service-visual with a real image if you have one. */
+.service-visual-icon {
+  font-size: 3.5rem;
+  color: var(--color-gold);
+  opacity: 0.85;
+}
+
+.service-detail h3 {
+  font-size: 1.7rem;
+  margin-bottom: var(--space-sm);
+  color: var(--color-champagne);
+}
+
+.service-detail p {
+  color: var(--color-silver);
+  margin-bottom: var(--space-md);
+  text-transform: none;
+}
+
+.service-detail ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.service-detail ul li {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.92rem;
+  color: var(--color-champagne);
+}
+
+.service-detail ul li::before {
+  content: "\27A4"; /* arrow bullet — brand motif */
+  color: var(--color-gold);
+  font-weight: 700;
+}
+
+.service-visual {
+  position: relative;
+  background:
+    radial-gradient(ellipse at center, rgba(212, 175, 106, 0.12), transparent 70%),
+    var(--color-card);
+  border: 1px solid var(--color-line-soft);
+  border-radius: var(--radius-lg);
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  transition: border-color 0.3s var(--ease), box-shadow 0.3s var(--ease), transform 0.3s var(--ease);
+}
+
+.service-visual:hover {
+  border-color: var(--color-gold);
+  box-shadow: 0 20px 45px rgba(184, 147, 61, 0.22);
+  transform: translateY(-4px);
+}
+
+.service-visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;          /* fills the box without stretching */
+  transition: transform 0.5s var(--ease);
+}
+
+.service-visual:hover img {
+  transform: scale(1.04);
+}
+.plan-card {
+  background: var(--color-card);
+  border: 1px solid var(--color-line-soft);
+  border-radius: var(--radius-md);
+  padding: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.25s var(--ease), border-color 0.25s var(--ease), box-shadow 0.25s var(--ease);
+}
+
+.plan-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--color-gold);
+  box-shadow: 0 20px 45px rgba(184, 147, 61, 0.2);
+}
+
+.plan-card.featured {
+  border-color: var(--color-gold);
+  box-shadow: 0 20px 45px rgba(212, 175, 106, 0.15);
+  position: relative;
+}
+
+.plan-card.featured::before {
+  content: "MOST POPULAR";
+  position: absolute;
+  top: -12px;
+  right: var(--space-md);
+  background: var(--color-gold);
+  color: var(--color-black);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  padding: 0.3em 0.8em;
+  border-radius: 999px;
+  letter-spacing: 0.05em;
+}
+
+.plan-card h3 {
+  font-size: 1.25rem;
+  margin-bottom: 0.4rem;
+  color: var(--color-champagne);
+}
+
+.plan-price {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 2rem;
+  margin-bottom: var(--space-sm);
+  color: var(--color-gold);
+  text-transform: none;
+}
+
+.plan-price span {
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  color: var(--color-silver);
+  font-weight: 400;
+}
+
+.plan-card ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin-block: var(--space-md);
+  flex-grow: 1;
+}
+
+.plan-card ul li {
+  font-size: 0.88rem;
+  display: flex;
+  gap: 0.6rem;
+  color: var(--color-champagne);
+}
+
+.plan-card ul li::before {
+  content: "\27A4";
+  color: var(--color-gold);
+  font-weight: 700;
+}
+
+/* -------------------------------------------------------------------------
+   17. UTILITIES & ANIMATIONS
+------------------------------------------------------------------------- */
+.text-center { text-align: center; }
+.mt-lg { margin-top: var(--space-lg); }
+.mb-lg { margin-bottom: var(--space-lg); }
+
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* -------------------------------------------------------------------------
+   18. RESPONSIVE — MOBILE
+------------------------------------------------------------------------- */
+@media (max-width: 960px) {
+  .grid-3,
+  .grid-4,
+  .stats-bar {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .grid-2,
+  .contact-wrap,
+  .service-detail,
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .service-detail.reverse {
+    direction: ltr;
+  }
+
+  .hero-reticle {
+    display: none;
+  }
+}
+@media (max-width: 720px) {
+
+  .hero {
+    min-height: auto;
+
+    padding-block:
+      5rem
+      4rem;
+  }
+
+  .hero .container {
+    grid-template-columns: 1fr;
+
+    gap: 3rem;
+
+    text-align: center;
+  }
+
+  .hero-brand {
+    align-items: center;
+  }
+
+  .hero-logo {
+    width: 190px;
+    height: 190px;
+  }
+
+  .hero-tagline {
+    max-width: 330px;
+
+    font-size: 0.72rem;
+
+    line-height: 1.8;
+  }
+
+  .hero-content {
+    align-items: center;
+  }
+
+  .hero h1 {
+    font-size: clamp(
+      2.7rem,
+      13vw,
+      4rem
+    );
+  }
+
+  .hero p.lead {
+    font-size: 0.95rem;
+  }
+
+  .hero-actions {
+    justify-content: center;
+  }
+
+  .visual-carousel-section {
+    padding-block: 2rem;
+  }
+
+  .visual-slide {
+    flex-basis: 220px;
+
+    width: 220px;
+  }
+
+  .visual-card {
+    height: 145px;
+  }
+
+  .nav-logo img {
+    width: 40px;
+    height: 40px;
+  }
+
+  /* --- Mobile navigation menu ---
+     Without this block the hamburger button (.nav-toggle) stays hidden
+     and the nav-links list has nowhere sensible to go — this is what
+     makes the whole navbar actually work on phones. */
+  .nav-toggle {
+    display: flex;
+  }
+
+  .nav-links {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--color-black);
+    border-bottom: 1px solid var(--color-line);
+    flex-direction: column;
+    align-items: flex-start;
+    padding: var(--space-md);
+    gap: var(--space-md);
+    display: none;
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+
+  /* --- Grids collapse to a single column on phones --- */
+  .grid-3,
+  .grid-4,
+  .stats-bar,
+  .form-row,
+  .checkbox-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .section {
+    padding-block: var(--space-xl);
+  }
+
+  .cta-band {
+    margin-inline: 0;
+    border-radius: 0;
+  }
+
+  /* --- Process timeline collapses its connecting line on phones --- */
+  .process-list::before {
+    left: 27px;
+  }
+
+  .process-step {
+    grid-template-columns: 56px 1fr;
+    gap: var(--space-md);
+  }
+
+  .step-number {
+    width: 56px;
+    height: 56px;
+    font-size: 1.3rem;
+  }
+}

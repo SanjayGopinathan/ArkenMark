@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ARKENMARK — Mark Your Brand</title>
+  <meta name="description" content="ARKENMARK is a precision digital marketing agency: brand strategy, digital marketing, social media growth, content creation and brand identity.">
+
+  <!-- ===== FONTS =====
+       To change fonts: swap this Google Fonts link, then update the
+       --font-display / --font-body / --font-mono variables in css/style.css -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+
+  <!-- ===== MAIN STYLESHEET ===== -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- =====================================================================
+       NAVBAR
+       Same navbar is copy-pasted on every page. If you add a new page,
+       copy this block and update the "active" class + href list.
+       EDIT: swap images/logo-gold.png for the client's final logo file if it changes.
+  ===================================================================== -->
+  <header class="navbar">
+    <div class="container">
+      <a href="index.html" class="nav-logo">
+        <img src="images/logo-gold-nav.png" alt="ARKENMARK logo">
+        ARKENMARK
+      </a>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="index.html#testimonials">Results</a></li>
+        <li><a href="contact.html" class="btn btn-primary">Mark Your Brand</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       HERO SECTION
+       EDIT: headline, tagline and lead text below. The rotating circle
+       (.hero-reticle) is pure CSS — no image needed, echoes the compass/
+       crosshair graphic from the brand poster.
+  ===================================================================== -->
+  <!-- =====================================================================
+     HERO SECTION
+===================================================================== -->
+<section class="hero">
+
+  <!-- Background logo -->
+  <img
+    src="images/logo-gold\.png"
+    alt=""
+    class="hero-bg-mark"
+    aria-hidden="true"
+  >
+
+  <!-- Decorative reticle -->
+  <div class="hero-reticle" aria-hidden="true"></div>
+
+  <div class="container hero-container">
+
+    <!-- ================= LEFT SIDE ================= -->
+    <div class="hero-brand reveal">
+
+      <img
+        src="images/logo-gold.png"
+        alt="ARKENMARK logo"
+        class="hero-logo"
+      >
+
+      <p class="hero-tagline">
+        Mark the Air · Mark the Market · Mark Your Brand
+      </p>
+
+    </div>
+
+
+    <!-- ================= RIGHT SIDE ================= -->
+    <div class="hero-content">
+
+      <p class="eyebrow reveal">Precision Digital Marketing</p>
+
+      <h1 class="reveal">
+        Every brand aims.
+        <span class="highlight">We help you hit.</span>
+      </h1>
+
+      <p class="lead reveal">
+        ARKENMARK is a precision digital marketing agency — brand strategy,
+        content, paid growth and identity, built around one goal:
+        making your brand impossible to miss.
+      </p>
+
+      <div class="hero-actions reveal">
+
+        <a href="contact.html" class="btn btn-primary">
+          Let's Mark Your Brand
+        </a>
+
+        <a href="services.html" class="btn btn-outline">
+          View Services
+        </a>
+
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+
+<!-- =====================================================================
+     VISUAL MARKETING CAROUSEL
+===================================================================== -->
+<section class="visual-carousel-section" aria-label="ARKENMARK visual showcase">
+
+  <div class="visual-carousel">
+
+    <div class="visual-track">
+
+      <!-- ================================================================
+           VISUAL 1 — PRECISION TARGETING
+      ================================================================= -->
+      <div class="visual-slide">
+        <div class="visual-card visual-card-1">
+          <img
+            src="images/precision-targeting.png"
+            alt="Precision Targeting"
+            loading="lazy"
+          >
+        </div>
+
+        <p class="visual-caption">Precision Targeting</p>
+      </div>
+
+
+      <!-- ================================================================
+           VISUAL 2 — REAL-TIME ANALYTICS
+      ================================================================= -->
+      <div class="visual-slide">
+        <div class="visual-card visual-card-2">
+          <img
+            src="images/real-time-analytics.png"
+            alt="Real-Time Analytics"
+            loading="lazy"
+          >
+        </div>
+
+        <p class="visual-caption">Real-Time Analytics</p>
+      </div>
+
+
+      <!-- ================================================================
+           VISUAL 3 — GROWTH TRACKING
+      ================================================================= -->
+      <div class="visual-slide">
+        <div class="visual-card visual-card-3">
+          <img
+            src="images/growth-tracking.png"
+            alt="Growth Tracking"
+            loading="lazy"
+          >
+        </div>
+
+        <p class="visual-caption">Growth Tracking</p>
+      </div>
+
+
+      <!-- ================================================================
+           VISUAL 4 — SOCIAL ENGAGEMENT
+      ================================================================= -->
+      <div class="visual-slide">
+        <div class="visual-card visual-card-4">
+          <img
+            src="images/social-engagement.png"
+            alt="Social Engagement"
+            loading="lazy"
+          >
+        </div>
+
+        <p class="visual-caption">Social Engagement</p>
+      </div>
+
+
+      <!-- ================================================================
+           VISUAL 5 — BRAND IDENTITY
+      ================================================================= -->
+      <div class="visual-slide">
+        <div class="visual-card visual-card-5">
+          <img
+            src="images/brand-identity.png"
+            alt="Brand Identity"
+            loading="lazy"
+          >
+        </div>
+
+        <p class="visual-caption">Brand Identity</p>
+      </div>
+
+
+      <!-- ================================================================
+           DUPLICATES — KEEP THESE FOR SEAMLESS LOOP
+      ================================================================= -->
+
+      <!-- DUPLICATE 1 -->
+      <div class="visual-slide">
+        <div class="visual-card visual-card-1">
+          <img
+            src="images/precision-targeting.png"
+            alt="Precision Targeting"
+            loading="lazy"
+          >
+        </div>
+
+        <p class="visual-caption">Precision Targeting</p>
+      </div>
+
+
+      <!-- DUPLICATE 2 -->
+      <div class="visual-slide">
+        <div class="visual-card visual-card-2">
+          <img
+            src="images/real-time-analytics.png"
+            alt="Real-Time Analytics"
+            loading="lazy"
+          >
+        </div>
+
+        <p class="visual-caption">Real-Time Analytics</p>
+      </div>
+
+
+      <!-- DUPLICATE 3 -->
+      <div class="visual-slide">
+        <div class="visual-card visual-card-3">
+          <img
+            src="images/growth-tracking.png"
+            alt="Growth Tracking"
+            loading="lazy"
+          >
+        </div>
+
+        <p class="visual-caption">Growth Tracking</p>
+      </div>
+
+
+      <!-- DUPLICATE 4 -->
+      <div class="visual-slide">
+        <div class="visual-card visual-card-4">
+          <img
+            src="images/social-engagement.png"
+            alt="Social Engagement"
+            loading="lazy"
+          >
+        </div>
+
+        <p class="visual-caption">Social Engagement</p>
+      </div>
+
+
+      <!-- DUPLICATE 5 -->
+      <div class="visual-slide">
+        <div class="visual-card visual-card-5">
+          <img
+            src="images/brand-identity.png"
+            alt="Brand Identity"
+            loading="lazy"
+          >
+        </div>
+
+        <p class="visual-caption">Brand Identity</p>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+  <!-- =====================================================================
+       PROCESS — this list IS a real sequence, so numbering makes sense here
+       EDIT: wording of each step, or add a step by copying a .process-step
+  ===================================================================== -->
+  <section class="section section-black">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">How We Work</p>
+        <h2>From First Call to First Result.</h2>
+        <p>A clear, four-step process so you always know exactly what's happening with your brand.</p>
+      </div>
+
+      <div class="process-list">
+        <div class="process-step">
+          <span class="step-number">01</span>
+          <div>
+            <h3>Discovery Call</h3>
+            <p>We learn about your business, customers and current marketing — no jargon, just questions that matter.</p>
+          </div>
+        </div>
+        <div class="process-step">
+          <span class="step-number">02</span>
+          <div>
+            <h3>Strategy &amp; Plan</h3>
+            <p>You get a clear plan covering which services, platforms and budget will move the needle fastest.</p>
+          </div>
+        </div>
+        <div class="process-step">
+          <span class="step-number">03</span>
+          <div>
+            <h3>Content &amp; Campaigns Go Live</h3>
+            <p>Our team creates and launches your posts, reels and ad campaigns on the agreed schedule.</p>
+          </div>
+        </div>
+        <div class="process-step">
+          <span class="step-number">04</span>
+          <div>
+            <h3>Report &amp; Optimize</h3>
+            <p>Monthly reports in plain language, plus ongoing tweaks to improve results every cycle.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       STATS — styled like the poster's dashboard mockup
+       EDIT: replace with your client's real numbers once available.
+  ===================================================================== -->
+  <section class="section section-tight" id="about">
+    <div class="container">
+      <div class="stats-bar">
+        <div class="stat-item">
+          <div class="stat-number">+285%</div>
+          <div class="stat-label">Engagement</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">+160%</div>
+          <div class="stat-label">Reach</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">+95%</div>
+          <div class="stat-label">Conversions</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">120+</div>
+          <div class="stat-label">Brands Marked</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       TESTIMONIALS
+       EDIT: replace with real client quotes once your client provides them.
+  ===================================================================== -->
+  <section class="section" id="testimonials">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Results</p>
+        <h2>What Clients Say About Working With Us.</h2>
+      </div>
+
+      <!-- =====================================================================
+           TESTIMONIAL CAROUSEL
+           EDIT: to add/remove a testimonial, copy or delete one whole
+           <div class="carousel-slide"> block. js/script.js automatically
+           builds the matching dots based on how many slides exist — you
+           don't need to touch the JS when you add/remove a slide.
+      ===================================================================== -->
+      <div class="carousel" id="testimonialCarousel">
+        <div class="carousel-track" id="testimonialTrack">
+
+          <div class="carousel-slide">
+            <div class="testimonial-card">
+              <p class="quote">"ARKENMARK didn't just run our ads — they rebuilt how our brand shows up everywhere. Followers went from 2K to 40K in five months."</p>
+              <div class="testimonial-author">
+                <div class="author-avatar">R</div>
+                <div>
+                  <div class="author-name">Rhea Kapoor</div>
+                  <div class="author-role">Founder, The Wellness Studio</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="carousel-slide">
+            <div class="testimonial-card">
+              <p class="quote">"The reporting is the first one I've actually understood. No fluff, just what's working and why."</p>
+              <div class="testimonial-author">
+                <div class="author-avatar">A</div>
+                <div>
+                  <div class="author-name">Arjun Mehta</div>
+                  <div class="author-role">Owner, UrbanCart</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="carousel-slide">
+            <div class="testimonial-card">
+              <p class="quote">"They rebuilt our whole brand identity and content calendar together — our best month ever followed right after."</p>
+              <div class="testimonial-author">
+                <div class="author-avatar">S</div>
+                <div>
+                  <div class="author-name">Sana Iyer</div>
+                  <div class="author-role">Marketing Lead, Northline Foods</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Prev / next buttons + dots — controlled by js/script.js -->
+      <div class="carousel-controls">
+        <button class="carousel-btn" id="carouselPrev" aria-label="Previous testimonial">&#8592;</button>
+        <div class="carousel-dots" id="carouselDots"></div>
+        <button class="carousel-btn" id="carouselNext" aria-label="Next testimonial">&#8594;</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       CTA BAND
+  ===================================================================== -->
+  <section class="section-tight section-black">
+    <div class="cta-band">
+      <h2>Let's Mark Your Brand.</h2>
+      <p>Build. Grow. Dominate. Tell us about your business and we'll get back with a plan within one business day.</p>
+      <a href="contact.html" class="btn btn-light">Get Your Free Proposal</a>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       FOOTER — same on every page
+  ===================================================================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="footer-logo">
+            <img src="images/logo-gold.png" alt="ARKENMARK logo">
+            ARKENMARK
+          </div>
+          <p>Precision digital marketing for brands ready to dominate their market.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#about">About</a></li>
+            <li><a href="index.html#testimonials">Results</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="services.html">Brand Strategy</a></li>
+            <li><a href="services.html">Digital Marketing</a></li>
+            <li><a href="services.html">Brand Identity</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="mailto:hello@arkenmark.example">hello@arkenmark.example</a></li>
+            <li><a href="tel:+910000000000">+91 00000 00000</a></li>
+            <li><a href="contact.html">Contact Form</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 ARKENMARK. All rights reserved.</span>
+        <span>Build. Grow. Dominate.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== SHARED JS (nav toggle, scroll reveal, form handling) ===== -->
+  <script src="js/script.js"></script>
+</body>
+</html>
